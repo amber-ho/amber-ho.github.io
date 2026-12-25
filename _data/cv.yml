@@ -4,10 +4,12 @@ cv:
   sections:
     Education:
       - institution: National Taiwan University
+        logo: /assets/img/NTU.png
         area: Electrical Engineering
         highlights:
           - B.S. student, expected graduation June 2028.
       - institution: Taipei First Girls High School
+        logo: /assets/img/TFG.png
         area: Science and Mathematics Gifted Class
     Experience:
       - company: Robot Learning Lab

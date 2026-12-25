@@ -1,0 +1,88 @@
+.cv .list-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cv .list-group-item {
+  padding: 0.75rem 0;
+}
+
+.cv .list-group-item > .row {
+  flex-wrap: nowrap;
+  gap: 1rem;
+  margin: 0;
+}
+
+.cv .list-group-item > .row > div {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Date badge: right-aligned, and no reserved space when an entry has no date */
+.cv .list-group-item > .row > div:has(> .table-cv) {
+  flex: none;
+  order: 1;
+  width: auto;
+  transform: none;
+}
+
+.cv .list-group-item > .row > div:has(> .table-cv):not(:has(.badge, .location)) {
+  display: none;
+}
+
+.cv .list-group-item .table-cv {
+  margin: 0;
+}
+
+.cv .list-group-item .table-cv td {
+  border: 0;
+  padding: 0;
+}
+
+.cv .list-group-item .items {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.cv .school-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+html[data-theme="dark"] .cv .school-logo {
+  padding: 3px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+@media (max-width: 575px) {
+  .cv .list-group-item > .row:has(.badge) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cv .list-group-item > .row:has(.badge) > div {
+    flex: none;
+  }
+
+  .cv .list-group-item > .row > div:has(> .table-cv) {
+    order: 0;
+  }
+}
+
+/* Cancel the theme's layered `ml-md-4 { margin-left: 1.5rem !important }`, which cannot be overridden here */
+@media (min-width: 768px) {
+  .cv .list-group-item > .row > div:not(:has(> .table-cv)) {
+    margin-left: -1.5rem;
+  }
+
+  .cv .list-group-item .items {
+    margin-left: 1.5rem;
+  }
+}
