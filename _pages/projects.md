@@ -1,65 +1,41 @@
 ---
 layout: page
-title: projects
+title: Projects
 permalink: /projects/
-description: A growing collection of your cool projects.
+description: A collection of course projects, personal experiments, and learning notes.
 nav: true
 nav_order: 3
-display_categories: [work, fun]
-horizontal: false
+display_categories: [Course Projects, Other Projects]
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
+<link rel="stylesheet" href="{{ '/assets/css/showcase.css' | relative_url }}">
+{% for category in page.display_categories %}
+<section class="project-showcase">
+  <div class="project-section-heading"><h2>{{ category }}</h2></div>
+  <div class="project-showcase-grid">
+    {% assign projects = site.projects | where: "category", category | sort: "importance" %}
+    {% for project in projects %}
+    <article class="project-entry" id="{{ project.slug }}">
+      {% if project.img %}
+      <a class="project-image" href="{{ project.url | relative_url }}">
+        <img src="{{ project.img | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">
+      </a>
+      {% endif %}
+      <div class="project-entry-body">
+        <p class="project-category">{{ project.description }}</p>
+        <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <p>{{ project.summary }}</p>
+        <p class="project-date">{{ project.period }}</p>
+        {% if project.resources %}
+        <div class="project-actions">
+          {% for resource in project.resources %}
+          <a href="{{ resource.url | relative_url }}">{{ resource.label }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
     {% endfor %}
   </div>
-  {% endif %}
-{% endif %}
-</div>
+</section>
+{% endfor %}
