@@ -1,0 +1,1 @@
+const taskPhoto=document.querySelector('.selected-publications img[src*="/think-slow-act-fast.jpg"]');if(taskPhoto){const t=document.createElement("figcaption");t.className="task-names";for(const e of["Rolling Ball","Moving Basket","Bouncing Ball"]){const o=document.createElement("span");o.textContent=e,t.append(o)}taskPhoto.closest("figure").prepend(t)}

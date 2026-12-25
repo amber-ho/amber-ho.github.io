@@ -1,0 +1,19 @@
+.post article > .profile {
+  width: min(28%, 220px);
+}
+
+.profile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 61% center;
+}
+
+@media (max-width: 575px) {
+  .post article > .profile {
+    float: none;
+    width: min(60%, 190px);
+    margin: 0 auto 1.25rem;
+  }
+}
