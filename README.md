@@ -15,4 +15,4 @@ bundle exec jekyll serve
 
 ## GitHub Pages
 
-推送到 `main` 後，部署工作流程會建置網站，並將輸出寫入 `gh-pages`。GitHub Pages 的發布來源應設為 `Deploy from a branch`，選擇 `gh-pages` 的 `/ (root)`。
+推送到 `main` 後，部署工作流程會建置網站並直接發布。GitHub Pages 的發布來源應設為 `GitHub Actions`。

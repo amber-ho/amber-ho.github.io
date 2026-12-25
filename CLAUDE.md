@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Site workflow
 
-Follow the setup and GitHub Pages deployment steps in [README.md](README.md). Install ImageMagick for responsive images. The CV and citation workflows use the Python packages in [requirements.txt](requirements.txt).
+Follow the setup and GitHub Pages deployment steps in [README.md](README.md). Install ImageMagick for responsive images. The citation workflow uses the Python packages in [requirements.txt](requirements.txt).
 
 ## Gem version pins
 

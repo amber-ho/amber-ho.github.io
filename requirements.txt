@@ -1,3 +1,2 @@
 pyyaml
-rendercv[full]
 scholarly
