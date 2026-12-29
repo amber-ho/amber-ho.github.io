@@ -16,16 +16,23 @@ display_categories: [Course Projects, Other Projects]
     {% assign projects = site.projects | where: "category", category | sort: "importance" %}
     {% for project in projects %}
     <article class="project-entry" id="{{ project.slug }}">
-      {% if project.img %}
+      {% if project.video %}
+      <div class="project-image">
+        {% if project.video_left and project.video_right %}
+        <div class="video-labels"><strong>{{ project.video_left }}</strong><strong>{{ project.video_right }}</strong></div>
+        {% endif %}
+        <video src="{{ project.video }}" poster="{{ project.poster }}" aria-label="{{ project.video_label | escape }}" autoplay muted loop playsinline controls></video>
+      </div>
+      {% elsif project.img %}
       <a class="project-image" href="{{ project.url | relative_url }}">
-        <img src="{{ project.img | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">
+        <img src="{{ project.img | relative_url }}" alt="{{ project.img_alt | default: project.title | escape }}" loading="lazy">
       </a>
       {% endif %}
       <div class="project-entry-body">
         <p class="project-category">{{ project.description }}</p>
         <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-        <p>{{ project.summary }}</p>
-        <p class="project-date">{{ project.period }}</p>
+        {% if project.summary %}<p class="project-summary">{{ project.summary }}</p>{% endif %}
+        {% if project.period %}<p class="project-date">{{ project.period }}</p>{% endif %}
         {% if project.resources %}
         <div class="project-actions">
           {% for resource in project.resources %}
